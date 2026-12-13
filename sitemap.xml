@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://qrcodex-zeta.vercel.app/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://qrcodex-zeta.vercel.app/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://qrcodex-zeta.vercel.app/hi/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://qrcodex-zeta.vercel.app/es/"/>
+  <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qrcodex-zeta.vercel.app/pt/"/>
+  <xhtml:link rel="alternate" hreflang="id" href="https://qrcodex-zeta.vercel.app/id/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://qrcodex-zeta.vercel.app/"/>
+</url>
+<url><loc>https://qrcodex-zeta.vercel.app/hi/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://qrcodex-zeta.vercel.app/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://qrcodex-zeta.vercel.app/hi/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://qrcodex-zeta.vercel.app/es/"/>
+  <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qrcodex-zeta.vercel.app/pt/"/>
+  <xhtml:link rel="alternate" hreflang="id" href="https://qrcodex-zeta.vercel.app/id/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://qrcodex-zeta.vercel.app/"/>
+</url>
+<url><loc>https://qrcodex-zeta.vercel.app/es/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://qrcodex-zeta.vercel.app/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://qrcodex-zeta.vercel.app/hi/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://qrcodex-zeta.vercel.app/es/"/>
+  <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qrcodex-zeta.vercel.app/pt/"/>
+  <xhtml:link rel="alternate" hreflang="id" href="https://qrcodex-zeta.vercel.app/id/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://qrcodex-zeta.vercel.app/"/>
+</url>
+<url><loc>https://qrcodex-zeta.vercel.app/pt/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://qrcodex-zeta.vercel.app/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://qrcodex-zeta.vercel.app/hi/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://qrcodex-zeta.vercel.app/es/"/>
+  <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qrcodex-zeta.vercel.app/pt/"/>
+  <xhtml:link rel="alternate" hreflang="id" href="https://qrcodex-zeta.vercel.app/id/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://qrcodex-zeta.vercel.app/"/>
+</url>
+<url><loc>https://qrcodex-zeta.vercel.app/id/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://qrcodex-zeta.vercel.app/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://qrcodex-zeta.vercel.app/hi/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://qrcodex-zeta.vercel.app/es/"/>
+  <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qrcodex-zeta.vercel.app/pt/"/>
+  <xhtml:link rel="alternate" hreflang="id" href="https://qrcodex-zeta.vercel.app/id/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://qrcodex-zeta.vercel.app/"/>
+</url>
+<url><loc>https://qrcodex-zeta.vercel.app/about.html</loc></url>
+<url><loc>https://qrcodex-zeta.vercel.app/privacy-policy.html</loc></url>
+<url><loc>https://qrcodex-zeta.vercel.app/terms.html</loc></url>
+<url><loc>https://qrcodex-zeta.vercel.app/contact.html</loc></url>
+</urlset>
