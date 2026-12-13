@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email QR Code Generator – Free mailto QR Code | QrCodeX</title>
+<meta name="description" content="Create an email QR code that opens a new message with the address, subject and text already filled in. Free, no signup, download PNG or SVG.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://qrcodex-zeta.vercel.app/email-qr-code-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QrCodeX">
+<meta property="og:title" content="Email QR Code Generator – Free mailto QR Code | QrCodeX">
+<meta property="og:description" content="Create an email QR code that opens a new message with the address, subject and text already filled in. Free, no signup, download PNG or SVG.">
+<meta property="og:url" content="https://qrcodex-zeta.vercel.app/email-qr-code-generator/">
+<meta property="og:image" content="https://qrcodex-zeta.vercel.app/og-qr-code-generator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7ed957">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<!-- GOOGLE ADSENSE: paste your code after approval
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Email QR Code Generator", "url": "https://qrcodex-zeta.vercel.app/email-qr-code-generator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Create an email QR code that opens a new message with the address, subject and text already filled in. Free, no signup, download PNG or SVG."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it send the email automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. It opens a draft and the person presses send."}}, {"@type": "Question", "name": "Which mail app opens?", "acceptedAnswer": {"@type": "Answer", "text": "The phone's default mail app, such as Gmail or Apple Mail."}}, {"@type": "Question", "name": "Can I add more than one recipient?", "acceptedAnswer": {"@type": "Answer", "text": "Keep it to one address for the best results across different phones."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QR Code Generator", "item": "https://qrcodex-zeta.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Email QR Code Generator", "item": "https://qrcodex-zeta.vercel.app/email-qr-code-generator/"}]}</script>
+<link rel="stylesheet" href="../assets/qr.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a class="logo" href="../"><img src="../assets/logo-96.png" width="44" height="44" alt="QrCodeX"><span>QrCodeX</span></a><nav><a href="../">All QR types</a><a href="#faq">FAQ</a><a href="../contact.html">Contact</a></nav></div>
+  <h1>Email QR Code Generator</h1>
+  <p class="sub">Scan to open a new email with the address, subject and message ready.</p>
+</div></header>
+<div class="types"><div class="wrap" id="types" role="tablist" aria-label="QR code type"></div></div>
+
+<main class="wrap">
+<div class="grid">
+  <div>
+    <details class="step" open><summary><span>1</span>Enter Content</summary><div class="body" id="fields"></div></details>
+    <details class="step" open><summary><span>2</span>Set Colors</summary><div class="body">
+      <label>Foreground color</label>
+      <div class="seg" id="cmode"><button type="button" data-v="single" aria-pressed="true">Single color</button><button type="button" data-v="grad" aria-pressed="false">Color gradient</button></div>
+      <div class="two" style="margin-top:10px"><div><input type="color" id="c1" value="#111111" aria-label="Color 1"> <input type="color" id="c2" value="#1f7ae0" aria-label="Color 2" style="display:none"></div>
+      <div id="gtype" style="display:none"><select id="gt"><option value="lin">Linear gradient</option><option value="rad">Radial gradient</option></select></div></div>
+      <label class="chk"><input type="checkbox" id="eyeOn"> Custom eye color</label>
+      <div id="eyeBox" style="display:none"><div class="two"><div><label>Eye frame</label><input type="color" id="ef" value="#111111"></div><div><label>Eye ball</label><input type="color" id="eb" value="#f28c18"></div></div></div>
+      <label>Background color</label><input type="color" id="bg" value="#ffffff">
+      <label class="chk"><input type="checkbox" id="tr"> Transparent background (PNG and SVG)</label>
+      <p class="hint">Keep the foreground clearly darker than the background so every scanner can read it.</p>
+    </div></details>
+    <details class="step"><summary><span>3</span>Add Logo Image</summary><div class="body">
+      <input type="file" id="logo" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp">
+      <p class="hint">PNG, JPG, GIF or SVG, max 2 MB. A logo switches error correction to High.</p>
+      <label for="ls">Logo size</label><input type="range" id="ls" min="10" max="28" value="20">
+      <label class="chk"><input type="checkbox" id="lbg" checked> Remove background behind logo</label>
+      <button type="button" class="btn" id="rl" style="background:#fff;color:var(--ink);border:1px solid var(--line);display:none;width:auto;padding:8px 14px">Remove logo</button>
+    </div></details>
+    <details class="step"><summary><span>4</span>Customize Design</summary><div class="body">
+      <label>Body shape</label><div class="pick" id="pb"></div>
+      <label>Eye frame shape</label><div class="pick" id="pf"></div>
+      <label>Eye ball shape</label><div class="pick" id="pe"></div>
+    </div></details>
+  </div>
+
+  <aside class="pv" aria-label="QR code preview">
+    <h2>QR Code Preview</h2>
+    <div id="box"></div>
+    <div class="q"><span>Low</span><input type="range" id="px" min="300" max="2000" step="100" value="1000" aria-label="Image size"><span>High</span></div>
+    <div class="hint" style="margin:2px 0 0"><span id="pxv">1000</span> px</div>
+    <button class="btn o" id="create" type="button">Create QR Code</button>
+    <div class="dl"><button class="btn b" id="dpng" type="button">Download PNG</button><button class="btn l" id="dsvg" type="button">.SVG</button><button class="btn l" id="djpg" type="button">.JPG</button><button class="btn l" id="dprint" type="button">Print</button></div>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <p class="hint">Made in your browser. Nothing is uploaded.</p>
+  </aside>
+</div>
+
+<section class="sec"><h2>Three fields, one scan</h2>
+<p>Enter the address, then an optional subject and message. When someone scans the code, their mail app opens a draft with those details filled in, and they only add their own words and press send.</p></section>
+<section class="sec"><h2>Where it helps</h2>
+<ul><li><strong>Feedback:</strong> a subject like "Feedback for table 7" tells you where the message came from.</li><li><strong>Bookings and quotes:</strong> pre-fill "I would like a quote for…" on a flyer.</li><li><strong>Packaging:</strong> a support address with the product name in the subject.</li></ul></section>
+<div class="ad"><small>Advertisement</small>
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="7777777777" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> --></div>
+<section class="sec"><h2>Keep it short</h2>
+<p>A long pre-written message makes the pattern dense and harder to scan. Use a short subject and one or two lines of body. Use an address that you actually monitor, and expect some spam once it is printed in public.</p></section>
+<section class="sec" id="faq"><h2>Frequently asked questions</h2>
+<details class="f"><summary>Does it send the email automatically?</summary><p>No. It opens a draft and the person presses send.</p></details>
+<details class="f"><summary>Which mail app opens?</summary><p>The phone's default mail app, such as Gmail or Apple Mail.</p></details>
+<details class="f"><summary>Can I add more than one recipient?</summary><p>Keep it to one address for the best results across different phones.</p></details>
+</section>
+<section class="sec" id="more"><h2>More QR code generators</h2>
+<ul class="links"><li><a href="../wifi-qr-code-generator/">WiFi QR Code Generator</a></li><li><a href="../whatsapp-qr-code-generator/">WhatsApp QR Code Generator</a></li><li><a href="../upi-qr-code-generator/">UPI QR Code Generator</a></li><li><a href="../vcard-qr-code-generator/">vCard QR Code Generator</a></li><li><a href="../url-to-qr-code/">URL to QR Code</a></li><li><a href="../youtube-qr-code-generator/">YouTube QR Code Generator</a></li><li><a href="../location-qr-code-generator/">Location QR Code Generator</a></li><li><a href="../instagram-qr-code-generator/">Instagram QR Code Generator</a></li><li><a href="../sms-qr-code-generator/">SMS QR Code Generator</a></li></ul></section>
+</main>
+
+<footer><div class="wrap"><p><a href="../about.html">About</a><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></p>
+<p>&copy; <span id="yr"></span> QrCodeX. QR Code is a registered trademark of DENSO WAVE INCORPORATED.</p></div></footer>
+
+<div id="printWrap" aria-hidden="true"></div>
+<script>window.QR_ROOT="../";window.QR_TYPE="email";</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../assets/qr.js"></script>
+</body>
+</html>

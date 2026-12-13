@@ -29,7 +29,7 @@ youtube:{n:'YouTube',i:'▶️',f:[F('u','Your YouTube URL','url','https://youtu
 wifi:{n:'WiFi',i:'📶',f:[F('s','Wireless SSID','text'),F('p','Password','text'),F('e','Encryption','select','','WPA',[['nopass','No encryption'],['WEP','WEP'],['WPA','WPA/WPA2']])],
  b:function(v){return v.s?'WIFI:T:'+v.e+';S:'+esc(v.s)+';'+(v.e==='nopass'?'':'P:'+esc(v.p)+';')+';':''}},
 event:{n:'Event',i:'📅',f:[F('t','Event title','text'),F('l','Event location','text'),F('a','Start time','datetime-local'),F('z','End time','datetime-local')],
- b:function(v){return v.t&&v.a?'BEGIN:VEVENT\nSUMMARY:'+v.t+'\nLOCATION:'+v.l+'\nDTSTART:'+dt(v.a)+'\nDTEND:'+dt(v.z||v.a)+'\nEND:VEVENT':''}},
+ b:function(v){return v.t&&v.a?'BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:'+v.t+'\nLOCATION:'+v.l+'\nDTSTART:'+dt(v.a)+'\nDTEND:'+dt(v.z||v.a)+'\nEND:VEVENT\nEND:VCALENDAR':''}},
 bitcoin:{n:'Bitcoin',i:'₿',f:[F('c','Cryptocurrency','select','','bitcoin',[['bitcoin','Bitcoin'],['bitcoincash','Bitcoin Cash'],['ethereum','Ethereum'],['litecoin','Litecoin'],['dash','Dash']]),F('a','Address','text'),F('m','Amount','text')],
  b:function(v){return v.a?v.c+':'+v.a+(v.m?'?amount='+v.m:''):''}}
 };
@@ -38,8 +38,27 @@ var S={type:'url',body:'square',frame:'square',ball:'square',cmode:'single',logo
 /* type tabs */
 Object.keys(T).forEach(function(k){if((window.QR_HIDE||[]).indexOf(k)>-1)return;var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=k;b.innerHTML='<i>'+T[k].i+'</i>'+tr(T[k].n);b.setAttribute('aria-selected',k==='url');
  b.onclick=function(){S.type=k;$$('#types button').forEach(function(x){x.setAttribute('aria-selected',x===b)});fields();update()};$('#types').appendChild(b)});
+var INFO={
+url:'Turns any web address into a scannable code. Use it for your website, online menu, Google Form, app store page, Instagram profile or a PDF hosted online. Paste the full link including https://.',
+text:'Stores plain text, such as a note, serial number, coupon code or short message. Scanning shows the text; it does not open a website.',
+email:'Opens a new email with the address, subject and message already filled in. Handy for feedback, support and booking requests on flyers and packaging.',
+phone:'Starts a phone call when scanned. Enter the number with country code, for example +91 98765 43210, so it works from any country.',
+sms:'Opens the messaging app with your number and a ready-to-send message. Good for offers, polls and quick sign-ups.',
+whatsapp:'Opens a WhatsApp chat with your number and an optional first message, without the person saving your contact first. Enter the number with country code. Useful for orders, support and bookings.',
+upi:'Creates a UPI payment code for your UPI ID, with an optional amount and note. Customers can scan it with their UPI app. Always test with a small payment such as 1 rupee before printing.',
+vcard:'Saves your contact details (name, company, phone, email, address, website) to the phone with one scan. Best for business cards, resumes and email signatures.',
+mecard:'A shorter contact format used by some older scanners. If you are unsure, choose vCard, which more phones understand.',
+maps:'Opens a map at the latitude and longitude you enter. In Google Maps on a computer, right-click a place and click the coordinates to copy them. Good for shops, venues and event invitations.',
+facebook:'Sends people to your Facebook page, or lets them share a link on Facebook with one scan.',
+twitter:'Opens your Twitter profile, or starts a ready-made tweet when scanned.',
+youtube:'Opens a YouTube video, channel or playlist. Paste the full link from the Share button. Works well on packaging, posters and presentations.',
+wifi:'Lets guests join your WiFi without typing the password. Enter the exact network name and password (they are case-sensitive) and pick the security type, usually WPA/WPA2.',
+event:'Adds an event with title, place, start and end time. Most phones offer to save it to the calendar. Useful for invitations and posters.',
+bitcoin:'Creates a payment link for a crypto address with an optional amount. Double-check the address, because crypto payments cannot be reversed.'};
+var LAND={wifi:'wifi-qr-code-generator/',whatsapp:'whatsapp-qr-code-generator/',upi:'upi-qr-code-generator/',vcard:'vcard-qr-code-generator/',url:'url-to-qr-code/',youtube:'youtube-qr-code-generator/',maps:'location-qr-code-generator/',email:'email-qr-code-generator/',sms:'sms-qr-code-generator/'};
+function infoHtml(){var en=(document.documentElement.lang||'').slice(0,2)==='en';var t=en&&INFO[S.type];if(!t)return '';var l=LAND[S.type];var a=(l&&location.pathname.indexOf(l)<0)?' <a href="'+(window.QR_ROOT||'')+l+'">Learn more</a>':'';return '<p class="tabinfo">'+t+a+'</p>'}
 function fields(){
- $('#fields').innerHTML=T[S.type].f.map(function(f){var id='f_'+f.id,h='<div data-w="'+(f.w?f.w.join(':'):'')+'"><label for="'+id+'">'+tr(f.l)+'</label>';
+ $('#fields').innerHTML=infoHtml()+T[S.type].f.map(function(f){var id='f_'+f.id,h='<div data-w="'+(f.w?f.w.join(':'):'')+'"><label for="'+id+'">'+tr(f.l)+'</label>';
   if(f.t==='textarea')h+='<textarea id="'+id+'" placeholder="'+f.p+'"></textarea>';
   else if(f.t==='select')h+='<select id="'+id+'">'+f.o.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===f.v?' selected':'')+'>'+tr(o[1])+'</option>'}).join('')+'</select>';
   else h+='<input type="'+f.t+'" id="'+id+'" placeholder="'+f.p+'" value="'+f.v+'" autocomplete="off">';
@@ -124,6 +143,8 @@ $('#rl').onclick=function(){S.logo=null;S.data='';$('#logo').value='';this.style
 fields();update();
 function go(k){var b=$('#types button[data-k="'+k+'"]');if(b)b.click()}
 $$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.go);window.scrollTo({top:0,behavior:'smooth'})})});
+if(window.QR_TYPE)go(window.QR_TYPE);
+if(window.QR_PRESET){Object.keys(window.QR_PRESET).forEach(function(id){var el=$('#'+id);if(el)el.value=window.QR_PRESET[id]});update()}
 if(T[location.hash.slice(1)])go(location.hash.slice(1));
 $$('details.step').forEach(function(d,i){d.open=i<2});
 })();

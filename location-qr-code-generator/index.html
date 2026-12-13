@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location QR Code Generator – Google Maps QR | QrCodeX</title>
+<meta name="description" content="Make a location QR code from latitude and longitude. Scanning opens the place in the phone&#x27;s maps app. Free, no signup, download PNG or SVG.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://qrcodex-zeta.vercel.app/location-qr-code-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QrCodeX">
+<meta property="og:title" content="Location QR Code Generator – Google Maps QR | QrCodeX">
+<meta property="og:description" content="Make a location QR code from latitude and longitude. Scanning opens the place in the phone&#x27;s maps app. Free, no signup, download PNG or SVG.">
+<meta property="og:url" content="https://qrcodex-zeta.vercel.app/location-qr-code-generator/">
+<meta property="og:image" content="https://qrcodex-zeta.vercel.app/og-qr-code-generator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7ed957">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<!-- GOOGLE ADSENSE: paste your code after approval
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Location QR Code Generator", "url": "https://qrcodex-zeta.vercel.app/location-qr-code-generator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Make a location QR code from latitude and longitude. Scanning opens the place in the phone's maps app. Free, no signup, download PNG or SVG."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which maps app will it open?", "acceptedAnswer": {"@type": "Answer", "text": "The phone decides, usually its default maps app. Some phones ask which app to use."}}, {"@type": "Question", "name": "Can it show the business name?", "acceptedAnswer": {"@type": "Answer", "text": "A location code shows the point on the map. For the name and reviews, use a Google Maps share link in the URL tab."}}, {"@type": "Question", "name": "Do I need both latitude and longitude?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both. Without them the code has nothing to point to."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QR Code Generator", "item": "https://qrcodex-zeta.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Location QR Code Generator", "item": "https://qrcodex-zeta.vercel.app/location-qr-code-generator/"}]}</script>
+<link rel="stylesheet" href="../assets/qr.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a class="logo" href="../"><img src="../assets/logo-96.png" width="44" height="44" alt="QrCodeX"><span>QrCodeX</span></a><nav><a href="../">All QR types</a><a href="#faq">FAQ</a><a href="../contact.html">Contact</a></nav></div>
+  <h1>Location QR Code Generator</h1>
+  <p class="sub">Share a place on the map. Scanning opens it in the maps app.</p>
+</div></header>
+<div class="types"><div class="wrap" id="types" role="tablist" aria-label="QR code type"></div></div>
+
+<main class="wrap">
+<div class="grid">
+  <div>
+    <details class="step" open><summary><span>1</span>Enter Content</summary><div class="body" id="fields"></div></details>
+    <details class="step" open><summary><span>2</span>Set Colors</summary><div class="body">
+      <label>Foreground color</label>
+      <div class="seg" id="cmode"><button type="button" data-v="single" aria-pressed="true">Single color</button><button type="button" data-v="grad" aria-pressed="false">Color gradient</button></div>
+      <div class="two" style="margin-top:10px"><div><input type="color" id="c1" value="#111111" aria-label="Color 1"> <input type="color" id="c2" value="#1f7ae0" aria-label="Color 2" style="display:none"></div>
+      <div id="gtype" style="display:none"><select id="gt"><option value="lin">Linear gradient</option><option value="rad">Radial gradient</option></select></div></div>
+      <label class="chk"><input type="checkbox" id="eyeOn"> Custom eye color</label>
+      <div id="eyeBox" style="display:none"><div class="two"><div><label>Eye frame</label><input type="color" id="ef" value="#111111"></div><div><label>Eye ball</label><input type="color" id="eb" value="#f28c18"></div></div></div>
+      <label>Background color</label><input type="color" id="bg" value="#ffffff">
+      <label class="chk"><input type="checkbox" id="tr"> Transparent background (PNG and SVG)</label>
+      <p class="hint">Keep the foreground clearly darker than the background so every scanner can read it.</p>
+    </div></details>
+    <details class="step"><summary><span>3</span>Add Logo Image</summary><div class="body">
+      <input type="file" id="logo" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp">
+      <p class="hint">PNG, JPG, GIF or SVG, max 2 MB. A logo switches error correction to High.</p>
+      <label for="ls">Logo size</label><input type="range" id="ls" min="10" max="28" value="20">
+      <label class="chk"><input type="checkbox" id="lbg" checked> Remove background behind logo</label>
+      <button type="button" class="btn" id="rl" style="background:#fff;color:var(--ink);border:1px solid var(--line);display:none;width:auto;padding:8px 14px">Remove logo</button>
+    </div></details>
+    <details class="step"><summary><span>4</span>Customize Design</summary><div class="body">
+      <label>Body shape</label><div class="pick" id="pb"></div>
+      <label>Eye frame shape</label><div class="pick" id="pf"></div>
+      <label>Eye ball shape</label><div class="pick" id="pe"></div>
+    </div></details>
+  </div>
+
+  <aside class="pv" aria-label="QR code preview">
+    <h2>QR Code Preview</h2>
+    <div id="box"></div>
+    <div class="q"><span>Low</span><input type="range" id="px" min="300" max="2000" step="100" value="1000" aria-label="Image size"><span>High</span></div>
+    <div class="hint" style="margin:2px 0 0"><span id="pxv">1000</span> px</div>
+    <button class="btn o" id="create" type="button">Create QR Code</button>
+    <div class="dl"><button class="btn b" id="dpng" type="button">Download PNG</button><button class="btn l" id="dsvg" type="button">.SVG</button><button class="btn l" id="djpg" type="button">.JPG</button><button class="btn l" id="dprint" type="button">Print</button></div>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <p class="hint">Made in your browser. Nothing is uploaded.</p>
+  </aside>
+</div>
+
+<section class="sec"><h2>Find the coordinates</h2>
+<p><strong>On a computer:</strong> open Google Maps, right-click the exact spot and click the numbers at the top of the menu to copy them. They look like 28.6139, 77.2090: the first is latitude, the second is longitude.</p>
+<p><strong>On a phone:</strong> press and hold on the spot to drop a pin, then open the pin's details to see the coordinates.</p></section>
+<section class="sec"><h2>Enter them above</h2>
+<p>Put the first number in Latitude and the second in Longitude. Keep the minus sign if there is one, because it tells the map which side of the world you mean (for example, western longitudes are negative).</p></section>
+<div class="ad"><small>Advertisement</small>
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="7777777777" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> --></div>
+<section class="sec"><h2>Location code or a Maps link?</h2>
+<p>This code uses a geo location, which opens at the exact point in the phone's default maps app. If you want the shop's name and reviews to show up, open the place in Google Maps, copy its Share link, and use the <a href="../url-to-qr-code/">URL tab</a> instead. Both work well on wedding cards, event posters and shop signs.</p></section>
+<section class="sec" id="faq"><h2>Frequently asked questions</h2>
+<details class="f"><summary>Which maps app will it open?</summary><p>The phone decides, usually its default maps app. Some phones ask which app to use.</p></details>
+<details class="f"><summary>Can it show the business name?</summary><p>A location code shows the point on the map. For the name and reviews, use a Google Maps share link in the URL tab.</p></details>
+<details class="f"><summary>Do I need both latitude and longitude?</summary><p>Yes, both. Without them the code has nothing to point to.</p></details>
+</section>
+<section class="sec" id="more"><h2>More QR code generators</h2>
+<ul class="links"><li><a href="../wifi-qr-code-generator/">WiFi QR Code Generator</a></li><li><a href="../whatsapp-qr-code-generator/">WhatsApp QR Code Generator</a></li><li><a href="../upi-qr-code-generator/">UPI QR Code Generator</a></li><li><a href="../vcard-qr-code-generator/">vCard QR Code Generator</a></li><li><a href="../url-to-qr-code/">URL to QR Code</a></li><li><a href="../youtube-qr-code-generator/">YouTube QR Code Generator</a></li><li><a href="../email-qr-code-generator/">Email QR Code Generator</a></li><li><a href="../instagram-qr-code-generator/">Instagram QR Code Generator</a></li><li><a href="../sms-qr-code-generator/">SMS QR Code Generator</a></li></ul></section>
+</main>
+
+<footer><div class="wrap"><p><a href="../about.html">About</a><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></p>
+<p>&copy; <span id="yr"></span> QrCodeX. QR Code is a registered trademark of DENSO WAVE INCORPORATED.</p></div></footer>
+
+<div id="printWrap" aria-hidden="true"></div>
+<script>window.QR_ROOT="../";window.QR_TYPE="maps";</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../assets/qr.js"></script>
+</body>
+</html>

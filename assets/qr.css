@@ -66,3 +66,6 @@ footer{background:#111;color:#c8d8e8;padding:28px 0;font-size:.9rem;margin-top:2
 .tw{overflow-x:auto}.sec table{width:100%;border-collapse:collapse;font-size:.95rem}
 .sec th,.sec td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.sec th{background:var(--bg)}
 .sec h3 a{color:inherit}
+
+.tabinfo{background:#f3fbef;border:1px solid #cfeac0;border-radius:6px;padding:10px 12px;font-size:.92rem;margin:12px 0 0}
+.links{columns:2;list-style:none;padding:0;margin:0}.links li{margin:0 0 .5em}
